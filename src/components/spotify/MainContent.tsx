@@ -1237,34 +1237,48 @@ export default function MainContent() {
             ))}
           </>
         );
-      case 'artist':
-        return <ArtistSection />;
       case 'beat':
         return (
           <>
             <div className="mb-4">
               <h2 className="text-white text-xl sm:text-2xl font-bold flex items-center gap-2">
-                <Drum className="w-6 h-6 text-purple-400" />
-                Beatler
+                <Drum className="w-6 h-6 sm:w-8 sm:h-8 text-purple-400" />
+                Beatlar
               </h2>
-              <p className="text-[#b3b3b3] text-sm mt-1">Iň gowy beatlar we instrumental</p>
+              <p className="text-[#b3b3b3] text-sm mt-1">Professionallar üçin yüksek hilli beatlar</p>
             </div>
-            <div className="hidden md:flex items-center gap-4 px-3 py-2 text-[#b3b3b3] text-sm border-b border-[#282828] mb-2">
-              <div className="w-8 text-center">#</div><div className="w-12"></div><div className="flex-1">Beat</div><div className="w-24">BPM</div><div className="w-24">Ýüklenen</div><div className="w-10"></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group p-4 bg-[#181818] rounded-xl border border-[#282828] hover:border-purple-500/50 transition-all cursor-pointer"
+                >
+                  <div className="relative mb-3">
+                    <img 
+                      src={`https://picsum.photos/seed/beat${i}/300/300`}
+                      alt={`Beat ${i}`}
+                      className="w-full aspect-square rounded-lg object-cover"
+                    />
+                    <button className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-12 h-12 bg-[#1DB954] rounded-full flex items-center justify-center">
+                        <Play className="w-6 h-6 text-black" fill="black" />
+                      </div>
+                    </button>
+                  </div>
+                  <h3 className="text-white font-semibold truncate">Beat Instrumental {i}</h3>
+                  <p className="text-[#b3b3b3] text-sm">Producer {i} • {90 + i * 10} BPM</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <span className="text-purple-400 font-bold">{i * 5} M</span>
+                    <button className="px-3 py-1.5 bg-purple-500 text-white text-xs font-semibold rounded-full hover:bg-purple-400 transition-colors">
+                      Ýükle
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-            {songs.slice(0, 10).map((song, index) => (
-              <motion.div key={`beat-${song.id}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.02 }} className="group flex items-center gap-4 p-3 rounded-lg hover:bg-white/10 transition-colors cursor-pointer">
-                <div className="w-8 text-center flex-shrink-0"><span className="text-[#b3b3b3] group-hover:hidden">{index + 1}</span><Play className="w-4 h-4 text-white hidden group-hover:block mx-auto" fill="white" /></div>
-                <img src={song.coverUrl} alt={song.title} className="w-12 h-12 rounded object-cover flex-shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-white font-medium truncate">{song.title} (Instrumental)</h3>
-                  <p className="text-[#b3b3b3] text-sm truncate">{song.artist}</p>
-                </div>
-                <div className="hidden sm:block text-sm text-purple-400 font-semibold">{90 + Math.floor(Math.random() * 30)} BPM</div>
-                <div className="hidden sm:block text-sm text-[#b3b3b3]">{formatNumber(song.downloads)}</div>
-                <button className="px-4 py-1.5 bg-purple-500 text-white text-sm font-semibold rounded-full opacity-0 group-hover:opacity-100 transition-all hover:scale-105">Ýükle</button>
-              </motion.div>
-            ))}
           </>
         );
       case 'uygulama':
@@ -1272,30 +1286,40 @@ export default function MainContent() {
           <>
             <div className="mb-4">
               <h2 className="text-white text-xl sm:text-2xl font-bold flex items-center gap-2">
-                <Smartphone className="w-6 h-6 text-cyan-400" />
+                <Smartphone className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-400" />
                 Uygulamalar
               </h2>
-              <p className="text-[#b3b3b3] text-sm mt-1">Android we iOS üçin programlar</p>
+              <p className="text-[#b3b3b3] text-sm mt-1">Türkmenistan üçin eller ýazylan uygulamalar</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[{ name: 'HALYPA Music', desc: 'Türkmen musluki platformasy', size: '25 MB', version: '2.1.0' },
-                { name: 'Saz Pro', desc: 'Professional saz editor', size: '45 MB', version: '1.5.0' },
-                { name: 'Beat Maker', desc: 'Beat dörediň', size: '30 MB', version: '3.0.0' },
-                { name: 'Radio TM', desc: 'Türkmen radiolary', size: '15 MB', version: '1.2.0' }].map((app, index) => (
-                <motion.div key={index} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: index * 0.05 }} className="p-4 bg-[#181818] rounded-xl border border-[#282828] hover:border-cyan-500/50 transition-all cursor-pointer group">
-                  <div className="flex items-start gap-3">
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/30 to-cyan-600/10 flex items-center justify-center flex-shrink-0">
-                      <Smartphone className="w-7 h-7 text-cyan-400" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-white font-semibold truncate group-hover:text-cyan-400 transition-colors">{app.name}</h3>
-                      <p className="text-[#b3b3b3] text-xs truncate">{app.desc}</p>
-                      <div className="flex items-center gap-2 mt-2 text-xs text-[#b3b3b3]">
-                        <span>v{app.version}</span><span>•</span><span>{app.size}</span>
-                      </div>
+            <div className="space-y-3">
+              {[
+                { name: 'HALYPA Music', desc: 'Türkmen musluki platformasy', size: '45 MB', version: '2.1.0' },
+                { name: 'Türkmen Radio', desc: 'Türkmen radiolaryny diňlemek üçin', size: '12 MB', version: '1.5.0' },
+                { name: 'Saz Öwren', desc: 'Saz gurallaryny öwrenmek üçin', size: '28 MB', version: '3.0.0' },
+                { name: 'Türkmen Klip', desc: 'Türkmen klip jübgeleri', size: '35 MB', version: '1.2.0' },
+              ].map((app, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group flex items-center gap-4 p-4 bg-[#181818] rounded-xl border border-[#282828] hover:border-cyan-500/50 transition-all cursor-pointer"
+                >
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center flex-shrink-0">
+                    <Smartphone className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-white font-semibold">{app.name}</h3>
+                    <p className="text-[#b3b3b3] text-sm truncate">{app.desc}</p>
+                    <div className="flex items-center gap-3 mt-1 text-xs text-[#b3b3b3]">
+                      <span>{app.size}</span>
+                      <span>•</span>
+                      <span>v{app.version}</span>
                     </div>
                   </div>
-                  <button className="w-full mt-3 py-2 bg-cyan-500 text-black font-semibold rounded-lg opacity-60 group-hover:opacity-100 transition-all text-sm">Ýükle</button>
+                  <button className="px-4 py-2 bg-cyan-500 text-white text-sm font-semibold rounded-full hover:bg-cyan-400 transition-colors opacity-60 group-hover:opacity-100">
+                    Ýükle
+                  </button>
                 </motion.div>
               ))}
             </div>
@@ -1306,47 +1330,54 @@ export default function MainContent() {
           <>
             <div className="mb-4">
               <h2 className="text-white text-xl sm:text-2xl font-bold flex items-center gap-2">
-                <Video className="w-6 h-6 text-red-400" />
+                <Video className="w-6 h-6 sm:w-8 sm:h-8 text-red-400" />
                 Wideo
               </h2>
-              <p className="text-[#b3b3b3] text-sm mt-1">Klipler, filimler we sargytlar</p>
+              <p className="text-[#b3b3b3] text-sm mt-1">Klip, film we beýleki wideolar</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {songs.slice(0, 6).map((song, index) => (
-                <motion.div key={`video-${song.id}`} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: index * 0.05 }} className="group cursor-pointer">
-                  <div className="relative aspect-video rounded-xl overflow-hidden mb-2">
-                    <img src={song.coverUrl} alt={song.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <div className="w-14 h-14 bg-red-500 rounded-full flex items-center justify-center">
-                        <Play className="w-7 h-7 text-white ml-1" fill="white" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                { title: 'Türkmen Klip 2024', type: 'Klip', duration: '3:45', views: '125K' },
+                { title: 'Yashlyk Hakynda', type: 'Film', duration: '1:45:00', views: '45K' },
+                { title: 'Saz Dersleri', type: 'Sargyt', duration: '15:30', views: '8.5K' },
+                { title: 'Konsert 2024', type: 'Konsert', duration: '2:30:00', views: '78K' },
+                { title: 'Türkmen Tansy', type: 'Tans', duration: '5:20', views: '32K' },
+                { title: 'Mähribanlar', type: 'Film', duration: '2:10:00', views: '56K' },
+              ].map((video, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group p-3 bg-[#181818] rounded-xl border border-[#282828] hover:border-red-500/50 transition-all cursor-pointer"
+                >
+                  <div className="relative mb-3">
+                    <img 
+                      src={`https://picsum.photos/seed/video${i}/400/225`}
+                      alt={video.title}
+                      className="w-full aspect-video rounded-lg object-cover"
+                    />
+                    <div className="absolute bottom-2 right-2 px-2 py-1 bg-black/80 rounded text-white text-xs">
+                      {video.duration}
+                    </div>
+                    <button className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                      <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center">
+                        <Play className="w-6 h-6 text-white" fill="white" />
                       </div>
-                    </div>
-                    <div className="absolute bottom-2 right-2 px-2 py-1 bg-black/70 rounded text-xs text-white">
-                      {Math.floor(song.duration / 60)}:{String(song.duration % 60).padStart(2, '0')}
-                    </div>
+                    </button>
                   </div>
-                  <h3 className="text-white font-medium truncate text-sm">{song.title}</h3>
-                  <p className="text-[#b3b3b3] text-xs truncate">{song.artist}</p>
-                  <div className="flex items-center gap-2 mt-1 text-xs text-[#b3b3b3]">
-                    <span>{formatNumber(song.likes * 2)} görülen</span>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="px-2 py-0.5 bg-red-500/20 text-red-400 text-xs rounded-full">{video.type}</span>
                   </div>
+                  <h3 className="text-white font-semibold truncate">{video.title}</h3>
+                  <p className="text-[#b3b3b3] text-sm">{video.views} görülen</p>
                 </motion.div>
               ))}
             </div>
           </>
         );
-      case 'duel':
-        return <DuelSection />;
-      case 'kullanicilar':
-        return <UserListSection />;
-      case 'sosial-media':
-        return <SocialMediaSection />;
-      case 'hyzmatlar':
-        return <HyzmatlarSection />;
-      case 'dukan':
-        return <DukanSection />;
-      case 'ozun-yukle':
-        return <OzyunYukleSection />;
+      case 'artist':
+        return <ArtistSection />;
       default:
         return (
           <>
